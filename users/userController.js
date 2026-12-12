@@ -1,5 +1,5 @@
-import { registerUser } from "./userService.js";
-import { loginUser } from "./userService.js";
+import jwt from "jsonwebtoken";
+import { loginUser, registerUser } from "./userService.js";
 export const signup=async(req,res)=>{
     console.log('4 :', req.body);
     console.log('5 :', registerUser);
@@ -18,11 +18,12 @@ export const signup=async(req,res)=>{
 export const login=async(req,res)=>{
    try {
     const user =await loginUser(req.body);
+    const token =jwt.sign({email:user.email},process.env.JWT_SECRET,{expiresIn:"60s"});
     console.log("coming in backeend controller",user);
     if(!user){
       return res.status(404).json({message:"User not found"});
     }else{
-      return res.json({message:"User logged in successfully",user})
+      return res.json({message:"User logged in successfully",email:user.email,token:token})
     }
 
    } catch (error) {
