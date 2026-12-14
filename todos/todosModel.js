@@ -1,5 +1,4 @@
-import e from "cors";
-import { Schema ,mongoose } from "mongoose";
+import { Schema, mongoose } from "mongoose";
 
 const todos =new Schema({
     title:{
@@ -19,7 +18,14 @@ const todos =new Schema({
         type:String,
         required:true,
         enu8m:["personal","work","home"],
+    },
+    userId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
+        required:true
     }
+},
+{timestamps:true
 
     
 })

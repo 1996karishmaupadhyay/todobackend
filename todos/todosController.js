@@ -1,8 +1,10 @@
-import { createTodo ,getAllToDos,deleteToDoById} from "./todosService.js";
+import { createTodo, deleteToDoById, getAllToDos } from "./todosService.js";
 
 export const addToDo=async(req,res)=>{
     try {
-        const todo=await createTodo(req.body);
+
+        const todo=await createTodo({...req.body,userId:req.user.id});
+        
         res.status(200).json({
             success:true,
             message:"ToDo created successfully",
@@ -11,7 +13,7 @@ export const addToDo=async(req,res)=>{
     } catch (error) {
         res.status(400).json({
             success:false,
-            message:error.message
+            message:"todo error adding " || error.message
         })
     }
 }

@@ -18,7 +18,7 @@ export const signup=async(req,res)=>{
 export const login=async(req,res)=>{
    try {
     const user =await loginUser(req.body);
-    const token =jwt.sign({email:user.email},process.env.JWT_SECRET,{expiresIn:"60s"});
+    const token =jwt.sign({email:user.email,id:user._id},process.env.JWT_SECRET,{expiresIn:"60000s"});
     console.log("coming in backeend controller",user);
     if(!user){
       return res.status(404).json({message:"User not found"});
