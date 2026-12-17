@@ -1,4 +1,4 @@
-import todoModel from "./todosModel.js"
+import todoModel from "./todosModel.js";
 
 export const createTodo = async (todo) => {
     try {
@@ -15,10 +15,33 @@ export const createTodo = async (todo) => {
     }
 }
 
-export const getAllToDos=async(todos)=>{
+export const getAllToDos=async(page=1)=>{
     try {
-        const todos=await todoModel.find();     
-        return todos;
+        const limit=5;
+        const skip=(page-1)*5;
+       const pagewiseTodo= await todoModel.aggregate([
+        {
+            $sort:{createdAt:-1}
+        },
+        {$facet : {
+            todos:[
+                {$skip:skip},
+                {$limit:limit}
+                
+            ],
+            totalCount : [
+               { $count:"count" }
+            ]
+        }
+    }
+       ])
+
+       return {
+        todos:pagewiseTodo[0].todos,
+        totalRecords:pagewiseTodo[0].totalCount[0]?.count || 0,
+        totalPages : Math.ceil((pagewiseTodo[0].totalCount[0]?.count || 0 )/limit),
+        currentPage:page
+       }
     } catch (error) {
         throw new Error(error.message)
     }  
