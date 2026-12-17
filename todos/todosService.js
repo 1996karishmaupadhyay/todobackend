@@ -56,7 +56,7 @@ export const deleteToDoById=async(id)=>{
      }  
     }
 
-    const updateToDoById=async(id,todo)=>{
+   export const updateToDoById=async(id,todo)=>{
         try {
             const updatedTodo=await todoModel.findByIdAndUpdate(id,todo,{new:true});
             return updatedTodo;
