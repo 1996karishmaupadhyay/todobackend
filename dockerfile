@@ -2,11 +2,11 @@ FROM node:24-alpine
 
 WORKDIR /app
 
-COPY package*.json
+COPY package*.json ./
 
-Run npm ci
+RUN npm ci
 
-COPY ..
+COPY . .
 
 EXPOSE 8080
 
